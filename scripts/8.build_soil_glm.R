@@ -78,7 +78,7 @@ set.seed(42)
 #online
 #fp<- "~/workspace/PhD_work/soil_chapter/Data/"
 #local
-fp<-"C:/Users/jpt215/OneDrive - University of Exeter/PhD_Data/Soil_manuscript_data"
+fp<-"C:/Users/jpt215/OneDrive - University of Exeter/Amazon PyroCarbon - Jess Thomas/PhD_Data/Soil_manuscript_data"
 #### load data
 samples_metrics<- read_rds(file.path(fp, "soil_samples_w_complete_metrics.rds"))
 
@@ -157,7 +157,7 @@ df_numeric <- df_means |>
   mutate(across(where(~!is.numeric(.)), ~ as.numeric(as.factor(.x))))|>  # Convert non-numeric to numeric factors
   select(where(is.numeric))|>                                           # Select all numeric columns
   select(where(~ sd(.x, na.rm = TRUE) != 0))|>
-  select(-matches("^zq|cover_z|pai_z|pavd_z|zpcum|iskew|ikurt|ipcum|itot"))|>
+  select(-matches("^zq|cover_z|pai_z|pavd_z|zpcum|ikurt|imean|ipcum|ipground|imax|percC_5"))|>
   drop_na()
 
 
@@ -180,7 +180,7 @@ full_plot<-fviz_pca_var(
   label = "var"
 )+
   scale_color_viridis_c(option = "C")+
-  labs(title = "A)", color = "Contribution")+
+  labs(title = "a)", color = "Contribution")+
   theme(legend.text = element_text(size = 18, color = "black"),
         legend.title = element_text(size = 18, color = "black"),
         legend.position = "right",
@@ -207,7 +207,7 @@ CS_plot<-fviz_pca_var(
   label = "var"
 )+
   scale_color_viridis_c(option = "C")+
-  labs(title = "B)", color = "Contribution")+
+  labs(title = "b)", color = "Contribution")+
   theme(legend.text = element_text(size = 18, color = "black"),
         legend.title = element_text(size = 18, color = "black"),
         legend.position = "right",
@@ -224,7 +224,7 @@ CS_plot$layers[[1]]$aes_params <- list( nudge_x = 0.02, nudge_y = 0.02, size = 8
                                         box.padding = 0.35, point.padding = 0.5, colour = "black")
 CS_plot$layers<- c(CS_plot$layers[[2]], CS_plot$layers[[4]], CS_plot$layers[[5]], CS_plot$layers[[1]])
 
-ggsave("Plots/PCA_CS_plot.png", plot = CS_plot, width = 20, height = 18, dpi = 300)
+ggsave("Plots/PCA_CS_plot.png", plot = CS_plot, width = 20, height = 20, dpi = 300)
 
 
 
@@ -250,7 +250,6 @@ for (i in 2:ncol(loadings_abs)) {
     pull(var)
   # Find the first variable not already selected
   for (var in ranked_vars) {
-    if (var == "percC_5") next  # Skip this specific variable
     
     if (!(var %in% selected_vars)) {
       selected_vars <- c(selected_vars, var)
